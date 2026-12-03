@@ -10,14 +10,19 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "check": "npm run check:types",
-    "check:types": "astro check"
+    "check": "npm run check:types && npm run check:lint",
+    "check:types": "astro check",
+    "check:lint": "eslint --config quality/eslint.config.js ."
   },
   "dependencies": {
     "astro": "^7.4.13"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "typescript": "^6.0.3"
+    "eslint": "^10.16.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "eslint-plugin-jsx-a11y-x": "^0.2.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0"
   }
 }
