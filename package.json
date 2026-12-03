@@ -20,7 +20,8 @@
     "check:links": "linkinator \"**/*.html\" --server-root dist --recurse --check-fragments --skip \"^https?://(?!localhost|127\\.0\\.0\\.1)\"",
     "test:e2e": "playwright test --config quality/playwright.config.ts",
     "verify": "npm run check && npm run build && npm run check:html && npm run check:links && npm run test:e2e",
-    "check:release": "npm run verify && node quality/scripts/check-release.mjs"
+    "check:release": "npm run verify && node quality/scripts/check-release.mjs",
+    "lighthouse": "npm run build && lhci autorun --config=quality/lighthouserc.cjs"
   },
   "dependencies": {
     "astro": "^7.4.13"
@@ -28,6 +29,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.14.1",
+    "@lhci/cli": "^0.16.1",
     "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11",
     "eslint": "^10.16.0",
