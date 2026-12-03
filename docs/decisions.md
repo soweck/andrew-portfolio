@@ -13,7 +13,7 @@ Architecture decision record, 3 December 2026. Change this file first, then the 
 | 5   | Styling           | Hand-written CSS only. `src/styles/tokens.css` mirrors the Figma "2. Theme" roles and is the only place for raw colours, fonts and sizes. Component styles are scoped. No Tailwind, React or UI kit.                                                                                                                   |
 | 6   | Deploy            | Cloudflare static assets; GitHub Pages as fallback. Buy the domain from a registrar separate from the host. Set `site` in `astro.config.mjs` once the domain exists.                                                                                                                                                   |
 | 7   | Agent files       | `CLAUDE.md` is committed. `AGENTS.md`, `.claude/` and `.mcp.json` stay local and git-ignored.                                                                                                                                                                                                                          |
-| 8   | Palette           | Figma palette "Sage + Fern", light theme only for now. Dark is deferred.                                                                                                                                                                                                                                               |
+| 8   | Palette           | Figma palette "Sage + Fern", light and dark, mirroring the two modes of the Figma "2. Theme" variables.                                                                                                                                                                                                                |
 | 9   | Themes            | A theme is a `[data-theme]` block in `tokens.css` plus an entry in `src/config/themes.ts`. The toggle and head script render only when there are two or more themes.                                                                                                                                                   |
 | 10  | Page content      | Home page records live in `src/data/site.yaml`. Header links point to section ids; a section that is not built yet gets an empty placeholder target. A link with no `href` is not rendered.                                                                                                                            |
 | 11  | Fonts             | Astro Fonts API with the Fontsource provider: files are downloaded at build time and served from this site.                                                                                                                                                                                                            |
@@ -36,11 +36,10 @@ Approved exception: the backdrop Escape handler is not named in the design. Andr
 ## Accepted exceptions
 
 - The Figma home page has a backdrop of language logos, which conflicts with the rules against decoration. Kept for now, with the hover and focus behaviour in decision 13.
-- Temporary: there is no dark theme or visible theme toggle yet, which conflicts with the Hard rule "light and dark with a manual toggle". Remove this line when dark is added.
+- In dark, Figma's focus ring (`color/border/focus`) is the marker green, although the marker means "I built this". Kept: it is a 2 px outline on the focused control, not a highlight behind words.
 
 ## Open items
 
-- Dark theme: the Figma dark screens use the "Granite + Highlighter" palette, not "Sage + Fern". Choose the dark palette before adding it.
 - `docs/design-brief.md` and `docs/hifi-design-note.md` are to be added.
 - `public/resume.pdf` is still needed. GitHub (`github.com/soweck`), LinkedIn (`www.linkedin.com/in/andrew-swasti`) and the public email are confirmed.
 - Only the home header and first screen are built. Projects, Experience, About, Skills, the footer and the Legible case study are not. Tests that need them are marked pending in `quality/tests/pages.spec.ts`. The Legible route is assumed to be `/projects/legible/`.

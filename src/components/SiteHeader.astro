@@ -46,7 +46,8 @@ const { name, links } = Astro.props;
 		flex: 1;
 		align-items: center;
 		min-height: var(--size-header);
-		padding-inline: var(--layout-page-margin);
+		/* The small right padding keeps the name on one line beside the toggle at 360px. */
+		padding-inline: var(--layout-page-margin) var(--space-8);
 		font: var(--text-wordmark);
 		text-decoration: none;
 	}

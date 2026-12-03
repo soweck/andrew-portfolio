@@ -3,8 +3,7 @@
 ---
 
 <button type="button" class="theme-toggle" hidden>
-	<span class="swatch" aria-hidden="true"></span>
-	<span class="label">Theme</span>
+	Theme
 </button>
 
 <script>
@@ -12,14 +11,12 @@
 
 	const root = document.documentElement;
 	const button = document.querySelector<HTMLButtonElement>('.theme-toggle');
-	const label = button?.querySelector('.label');
 
-	if (button && label) {
+	if (button) {
 		const current = () => themes.find((t) => t.id === root.dataset.theme) ?? themes[0];
 
 		const show = () => {
-			label.textContent = `Theme: ${current().label}`;
-			button.dataset.scheme = current().scheme;
+			button.textContent = `Theme: ${current().label}`;
 		};
 
 		button.addEventListener('click', () => {
@@ -40,11 +37,8 @@
 
 <style>
 	.theme-toggle {
-		display: flex;
-		align-items: center;
-		gap: var(--space-8);
 		min-height: var(--size-toggle);
-		padding: var(--space-4) var(--space-12);
+		padding: calc(var(--space-12) / 2) var(--space-12);
 		border: var(--stroke-hairline) solid var(--color-border-control);
 		border-radius: var(--radius-control);
 		background: transparent;
@@ -56,17 +50,6 @@
 
 	.theme-toggle:hover {
 		background: var(--color-bg-hover);
-	}
-
-	.swatch {
-		width: var(--size-swatch);
-		height: var(--size-swatch);
-		background-color: var(--color-border-strong);
-		mask: url('../assets/icons/theme-light.svg') no-repeat center / contain;
-	}
-
-	.theme-toggle[data-scheme='dark'] .swatch {
-		mask-image: url('../assets/icons/theme-dark.svg');
 	}
 
 	@media (prefers-reduced-motion: no-preference) {

@@ -12,17 +12,25 @@
 	--palette-neutral-ink: #0f2419;
 	--palette-neutral-band: #eef3eb;
 	--palette-neutral-decor: #dde6d9;
+	--palette-neutral-night: #111c16;
+	--palette-neutral-night-raised: #18251e;
+	--palette-neutral-night-line: #33463a;
+	--palette-neutral-night-border: #74a37e;
+	--palette-neutral-mist: #a3b18a;
+	--palette-neutral-snow: #e9f2ea;
+	--palette-neutral-decor-night: #22302a;
 	--palette-accent-marker: #b5e48c;
 	--palette-accent-wash: #e9f5db;
+	--palette-accent-wash-night: #25391c;
 	--palette-accent-on-marker: #0f2419;
 }
 
 /*
  * 2. Theme: the colour roles components use. To add a theme:
- *   1. Copy this block under a new [data-theme='name'] selector, below this one, and change values.
+ *   1. Copy a block under a new [data-theme='name'] selector, below the light one, and change values.
  *   2. Add the same name to src/config/themes.ts.
- * A dark theme should also be repeated for visitors without JavaScript:
- *   @media (prefers-color-scheme: dark) { :root:not([data-theme]) { ... } }
+ * The dark roles appear twice: for the toggle, and for visitors without JavaScript.
+ * Keep the two blocks identical.
  */
 :root,
 [data-theme='light'] {
@@ -45,6 +53,52 @@
 	--color-border-strong: var(--palette-neutral-ink);
 	--color-border-focus: var(--palette-neutral-ink);
 	--color-decor: var(--palette-neutral-decor);
+}
+
+[data-theme='dark'] {
+	color-scheme: dark;
+
+	--color-bg-page: var(--palette-neutral-night);
+	--color-bg-surface: var(--palette-neutral-night-raised);
+	--color-bg-band: var(--palette-neutral-night-raised);
+	--color-bg-hover: var(--palette-neutral-night-line);
+	--color-bg-inverse: var(--palette-neutral-snow);
+	--color-bg-inverse-hover: var(--palette-neutral-mist);
+	--color-bg-mine: var(--palette-accent-marker);
+	--color-bg-mine-wash: var(--palette-accent-wash-night);
+	--color-text-primary: var(--palette-neutral-snow);
+	--color-text-muted: var(--palette-neutral-mist);
+	--color-text-on-inverse: var(--palette-neutral-night);
+	--color-text-on-mine: var(--palette-accent-on-marker);
+	--color-border-hairline: var(--palette-neutral-night-line);
+	--color-border-control: var(--palette-neutral-night-border);
+	--color-border-strong: var(--palette-neutral-snow);
+	--color-border-focus: var(--palette-accent-marker);
+	--color-decor: var(--palette-neutral-decor-night);
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme]) {
+		color-scheme: dark;
+
+		--color-bg-page: var(--palette-neutral-night);
+		--color-bg-surface: var(--palette-neutral-night-raised);
+		--color-bg-band: var(--palette-neutral-night-raised);
+		--color-bg-hover: var(--palette-neutral-night-line);
+		--color-bg-inverse: var(--palette-neutral-snow);
+		--color-bg-inverse-hover: var(--palette-neutral-mist);
+		--color-bg-mine: var(--palette-accent-marker);
+		--color-bg-mine-wash: var(--palette-accent-wash-night);
+		--color-text-primary: var(--palette-neutral-snow);
+		--color-text-muted: var(--palette-neutral-mist);
+		--color-text-on-inverse: var(--palette-neutral-night);
+		--color-text-on-mine: var(--palette-accent-on-marker);
+		--color-border-hairline: var(--palette-neutral-night-line);
+		--color-border-control: var(--palette-neutral-night-border);
+		--color-border-strong: var(--palette-neutral-snow);
+		--color-border-focus: var(--palette-accent-marker);
+		--color-decor: var(--palette-neutral-decor-night);
+	}
 }
 
 /* 3. Spacing, shape and motion */
@@ -114,7 +168,6 @@
 	--size-control: 2.75rem;
 	--size-toggle: 2.25rem;
 	--size-icon: 1.25rem;
-	--size-swatch: 0.75rem;
 	--size-fact-label: 8rem;
 	--size-backdrop-width: 24.375rem;
 	--size-backdrop-height: 22.5rem;

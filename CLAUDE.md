@@ -60,8 +60,8 @@ Enforced by `quality/scripts/check-banned.mjs` where possible.
 ## Gotchas
 
 - Scoped Astro styles don't reach rendered Markdown: wrap the body in `.prose` and style it with `:global()`.
-- Palette is Figma "Sage + Fern", light only for now (docs/decisions.md). Don't add dark without asking which dark palette.
-- The page spans the full window width. The fixed 1280 width in Figma is wrong; don't centre content at it.
+- Palette is Figma "Sage + Fern", light and dark (docs/decisions.md). Change both theme blocks and the no-JavaScript dark block together.
+- Every Figma-to-code job: build to the full window width, not Figma's fixed frame width; don't centre content at 1280.
 - A broken `reference()` does not fail the build. Resolve with `getEntries()` and throw on a missing result.
 - Astro runs `preview` in the background for AI agents; Playwright sets `ASTRO_PREVIEW_BACKGROUND=0`.
 - Don't copy Astro documentation into this file; query the docs MCP when needed.
