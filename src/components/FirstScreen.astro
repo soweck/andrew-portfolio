@@ -37,7 +37,7 @@ const actions = links.flatMap(({ href, ...link }) => (href ? [{ ...link, href }]
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-20);
-		padding: var(--space-28) var(--layout-gutter) var(--space-32);
+		padding: var(--space-28) var(--layout-page-margin) var(--space-32);
 		overflow: clip;
 		/* Keeps the backdrop's negative z-index inside this section. */
 		isolation: isolate;

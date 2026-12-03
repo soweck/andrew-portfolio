@@ -101,10 +101,6 @@
 	--layout-section-y: 2.25rem;
 	--layout-column-gap: 1.25rem;
 	--layout-block-gap: 1.25rem;
-	--layout-content-max: 68rem;
-	--layout-frame-max: 80rem;
-	/* Page margin that grows so content stays centred on wide screens. Use as padding-inline. */
-	--layout-gutter: max(var(--layout-page-margin), (100% - var(--layout-content-max)) / 2);
 
 	--measure-text: 40rem;
 	--measure-lead: 40rem;

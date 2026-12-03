@@ -17,6 +17,7 @@ Architecture decision record, 3 December 2026. Change this file first, then the 
 | 9   | Themes            | A theme is a `[data-theme]` block in `tokens.css` plus an entry in `src/config/themes.ts`. The toggle and head script render only when there are two or more themes.                                                               |
 | 10  | Page content      | Home page records live in `src/data/site.yaml`. Header links point to section ids; a section that is not built yet gets an empty placeholder target. A link with no `href` is not rendered.                                        |
 | 11  | Fonts             | Astro Fonts API with the Fontsource provider: files are downloaded at build time and served from this site.                                                                                                                        |
+| 12  | Page width        | Full window width with the Figma page margin on each side, with no centred maximum. Text keeps its own maximum line width. This overrides the fixed 1280 px width in Figma.                                                        |
 
 ## Admission rule for new JavaScript
 
