@@ -1,0 +1,59 @@
+/* Element defaults shared by every page. Component styles stay in their .astro files. */
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	background: var(--color-bg-page);
+	color: var(--color-text-primary);
+	font: var(--text-body);
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd {
+	margin: 0;
+}
+
+ul[class] {
+	padding: 0;
+	list-style: none;
+}
+
+a {
+	color: inherit;
+}
+
+/* Stops a component's display rule from revealing a hidden element. */
+[hidden] {
+	display: none !important;
+}
+
+:focus-visible {
+	outline: var(--stroke-focus) solid var(--color-border-focus);
+	outline-offset: var(--focus-offset);
+}
+
+.skip-link {
+	position: absolute;
+	top: var(--space-8);
+	left: var(--space-8);
+	z-index: 1;
+	padding: var(--space-8) var(--space-12);
+	border-radius: var(--radius-control);
+	background: var(--color-bg-inverse);
+	color: var(--color-text-on-inverse);
+	font: var(--text-button);
+}
+
+.skip-link:not(:focus) {
+	transform: translateY(-200%);
+}

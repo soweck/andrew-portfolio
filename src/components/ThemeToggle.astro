@@ -1,0 +1,77 @@
+---
+// Hidden until the script runs: without JavaScript the button could do nothing.
+---
+
+<button type="button" class="theme-toggle" hidden>
+	<span class="swatch" aria-hidden="true"></span>
+	<span class="label">Theme</span>
+</button>
+
+<script>
+	import { themes, themeStorageKey } from '../config/themes';
+
+	const root = document.documentElement;
+	const button = document.querySelector<HTMLButtonElement>('.theme-toggle');
+	const label = button?.querySelector('.label');
+
+	if (button && label) {
+		const current = () => themes.find((t) => t.id === root.dataset.theme) ?? themes[0];
+
+		const show = () => {
+			label.textContent = `Theme: ${current().label}`;
+			button.dataset.scheme = current().scheme;
+		};
+
+		button.addEventListener('click', () => {
+			const next = themes[(themes.indexOf(current()) + 1) % themes.length];
+			root.dataset.theme = next.id;
+			try {
+				localStorage.setItem(themeStorageKey, next.id);
+			} catch {
+				// Storage is blocked: the theme still changes for this visit.
+			}
+			show();
+		});
+
+		show();
+		button.hidden = false;
+	}
+</script>
+
+<style>
+	.theme-toggle {
+		display: flex;
+		align-items: center;
+		gap: var(--space-8);
+		min-height: var(--size-toggle);
+		padding: var(--space-4) var(--space-12);
+		border: var(--stroke-hairline) solid var(--color-border-control);
+		border-radius: var(--radius-control);
+		background: transparent;
+		color: var(--color-text-primary);
+		font: var(--text-label);
+		white-space: nowrap;
+		cursor: pointer;
+	}
+
+	.theme-toggle:hover {
+		background: var(--color-bg-hover);
+	}
+
+	.swatch {
+		width: var(--size-swatch);
+		height: var(--size-swatch);
+		background-color: var(--color-border-strong);
+		mask: url('../assets/icons/theme-light.svg') no-repeat center / contain;
+	}
+
+	.theme-toggle[data-scheme='dark'] .swatch {
+		mask-image: url('../assets/icons/theme-dark.svg');
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.theme-toggle {
+			transition: background-color var(--motion-feedback);
+		}
+	}
+</style>
