@@ -15,7 +15,9 @@
     "check:lint": "eslint --config quality/eslint.config.js .",
     "check:styles": "stylelint --config quality/stylelint.config.mjs \"src/**/*.{css,astro}\" --allow-empty-input",
     "check:format": "prettier --check . \"!public/**\" \"!package-lock.json\"",
-    "check:banned": "node quality/scripts/check-banned.mjs"
+    "check:banned": "node quality/scripts/check-banned.mjs",
+    "check:html": "html-validate --config quality/htmlvalidate.json \"dist/**/*.html\"",
+    "check:links": "linkinator \"**/*.html\" --server-root dist --recurse --check-fragments --skip \"^https?://(?!localhost|127\\.0\\.0\\.1)\""
   },
   "dependencies": {
     "astro": "^7.4.13"
@@ -25,6 +27,8 @@
     "eslint": "^10.16.0",
     "eslint-plugin-astro": "^3.2.3",
     "eslint-plugin-jsx-a11y-x": "^0.2.1",
+    "html-validate": "^11.25.0",
+    "linkinator": "^8.1.0",
     "postcss-html": "^2.0.1",
     "prettier": "^3.10.2",
     "prettier-plugin-astro": "^1.1.2",
