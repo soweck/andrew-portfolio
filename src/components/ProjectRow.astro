@@ -1,0 +1,215 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+import Marker from './Marker.astro';
+import TodoText from './TodoText.astro';
+
+type Props = CollectionEntry<'projects'>['data'];
+
+const {
+	title,
+	summary,
+	type,
+	role,
+	result,
+	stack,
+	screenshots,
+	imagePlaceholder,
+	links,
+	codeNote,
+} = Astro.props;
+// The row shows the first screenshot. Any others are for the case study.
+const [screenshot] = screenshots;
+---
+
+<article class="project">
+	{screenshot ? (
+		<Image
+			class="media screenshot"
+			src={screenshot.src}
+			alt={screenshot.alt}
+			widths={[350, 460, 700, 920, 1400]}
+			sizes="(min-width: 64rem) 42vw, 100vw"
+		/>
+	) : (
+		imagePlaceholder && (
+			<div class="media placeholder">
+				<p class="placeholder-title">Image placeholder</p>
+				<p class="placeholder-detail">{imagePlaceholder}</p>
+			</div>
+		)
+	)}
+	<div class="content">
+		<div class="heading">
+			<h3>{title}</h3>
+			<p>
+				<TodoText text={summary} />
+			</p>
+		</div>
+		<dl class="details">
+			<div class="detail">
+				<dt>Type</dt>
+				<dd>
+					<TodoText text={type} />
+				</dd>
+			</div>
+			<div class="detail">
+				<dt class="mine">
+					<Marker />
+				</dt>
+				<dd>
+					<TodoText text={role} />
+				</dd>
+			</div>
+			<div class="detail">
+				<dt>Result</dt>
+				<dd>
+					<TodoText text={result} />
+				</dd>
+			</div>
+		</dl>
+		<p class="stack">{stack.join(', ')}</p>
+		{(links.code || codeNote) && (
+			<div class="links">
+				{links.code && (
+					<a class="code-link" href={links.code} aria-label={`Code on GitHub: ${title}`}>
+						<Icon name="github" />
+						Code on GitHub
+					</a>
+				)}
+				{codeNote && <p class="code-note">{codeNote}</p>}
+			</div>
+		)}
+	</div>
+</article>
+
+<style>
+	.project {
+		display: grid;
+		gap: var(--space-16);
+	}
+
+	.media {
+		width: 100%;
+		aspect-ratio: var(--ratio-screenshot);
+		border-radius: var(--radius-frame);
+	}
+
+	.screenshot {
+		height: auto;
+		object-fit: cover;
+		object-position: top;
+	}
+
+	.placeholder {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		gap: var(--space-4);
+		padding: var(--space-16);
+		border: var(--stroke-hairline) dashed var(--color-border-control);
+		background: var(--color-bg-surface);
+		color: var(--color-text-muted);
+		text-align: center;
+	}
+
+	.placeholder-title {
+		font: var(--text-label);
+	}
+
+	.placeholder-detail {
+		font: var(--text-caption);
+	}
+
+	.content {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-12);
+	}
+
+	.content > * {
+		max-width: var(--measure-project);
+	}
+
+	.heading {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-4);
+	}
+
+	h3 {
+		font: var(--text-h3);
+	}
+
+	.details {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-8);
+	}
+
+	.detail {
+		display: flex;
+		gap: var(--space-12);
+	}
+
+	dt {
+		flex: none;
+		width: var(--size-detail-label);
+		font: var(--text-body-strong);
+	}
+
+	/* Lines the marker up with the first line of text beside it. */
+	.mine {
+		display: flex;
+		align-items: flex-start;
+		padding-top: var(--space-2);
+	}
+
+	dd {
+		flex: 1;
+		min-width: 0;
+	}
+
+	.stack {
+		color: var(--color-text-muted);
+		font: var(--text-small);
+	}
+
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-4) var(--space-24);
+	}
+
+	.code-link {
+		display: flex;
+		align-items: center;
+		gap: var(--space-8);
+		min-height: var(--size-text-link);
+		font: var(--text-link);
+	}
+
+	.code-link:hover {
+		text-decoration: none;
+	}
+
+	.code-note {
+		color: var(--color-text-muted);
+		font: var(--text-caption);
+	}
+
+	@media (min-width: 64rem) {
+		.project {
+			grid-template-columns: var(--columns-project);
+			align-items: start;
+			gap: var(--layout-column-gap);
+		}
+
+		/* Keeps the text columns aligned if a row has no image. */
+		.content {
+			grid-column: 2;
+		}
+	}
+</style>

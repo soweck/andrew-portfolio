@@ -9,7 +9,7 @@ home:
 
   # Header links, in order. Remove "placeholder" once a real section with the same id is built.
   sections:
-    - { id: projects, label: Projects, placeholder: true }
+    - { id: projects, label: Projects }
     - { id: experience, label: Experience, placeholder: true }
     - { id: about, label: About, placeholder: true }
     - { id: skills, label: Skills, placeholder: true }

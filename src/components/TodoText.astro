@@ -1,0 +1,17 @@
+---
+// Shows unfinished [[...]] parts in the muted colour, as the design does.
+// The release check blocks them from shipping.
+interface Props {
+	text: string;
+}
+
+const parts = Astro.props.text.split(/(\[\[.*?\]\])/);
+---
+
+{parts.map((part) => (part.startsWith('[[') ? <span class="todo">{part}</span> : part))}
+
+<style>
+	.todo {
+		color: var(--color-text-muted);
+	}
+</style>

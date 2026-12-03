@@ -1,0 +1,74 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Marker from './Marker.astro';
+import ProjectRow from './ProjectRow.astro';
+
+interface Props {
+	projects: CollectionEntry<'projects'>[];
+}
+
+const { projects } = Astro.props;
+---
+
+<section id="projects" class="projects" aria-labelledby="projects-title">
+	<h2 id="projects-title">Projects</h2>
+	<p class="legend">
+		<Marker />
+		<span>marks the part I built in each team project.</span>
+	</p>
+	<ul class="list">
+		{projects.map((project) => (
+			<li>
+				<ProjectRow {...project.data} />
+			</li>
+		))}
+	</ul>
+</section>
+
+<style>
+	.projects {
+		display: flex;
+		flex-direction: column;
+		gap: var(--layout-block-gap);
+		padding: var(--layout-section-y) var(--layout-page-margin);
+		border-top: var(--stroke-hairline) solid var(--color-border-hairline);
+		background: var(--color-bg-band);
+	}
+
+	h2 {
+		font: var(--text-h2);
+	}
+
+	.legend {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-4) var(--space-8);
+		color: var(--color-text-muted);
+		font: var(--text-small);
+	}
+
+	.list {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-32);
+	}
+
+	li {
+		padding-bottom: var(--space-32);
+	}
+
+	li:not(:last-child) {
+		border-bottom: var(--stroke-hairline) solid var(--color-border-hairline);
+	}
+
+	@media (min-width: 64rem) {
+		.list {
+			gap: var(--space-40);
+		}
+
+		li {
+			padding-bottom: var(--space-40);
+		}
+	}
+</style>

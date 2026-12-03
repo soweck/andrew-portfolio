@@ -1,9 +1,12 @@
 ---
 import FirstScreen from '../components/FirstScreen.astro';
+import Projects from '../components/Projects.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getProjects } from '../lib/projects';
 import { getSite } from '../lib/site';
 
 const site = await getSite();
+const projects = await getProjects();
 ---
 
 <BaseLayout>
@@ -14,6 +17,7 @@ const site = await getSite();
 		facts={site.facts}
 		links={site.links}
 	/>
+	<Projects projects={projects} />
 	<!-- Empty targets so the header links resolve until each section is built. -->
 	{site.sections
 		.filter((section) => section.placeholder)
