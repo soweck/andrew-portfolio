@@ -12,17 +12,25 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
+# test and audit output
+playwright-report/
+test-results/
+.lighthouseci/
 
 # environment variables
-.env
-.env.production
+.env*
+!.env.example
+secrets/
 
 # macOS-specific files
 .DS_Store
 
-# jetbrains setting folder
+# editor settings
 .idea/
+.vscode/
 
-# Agent
+# Agent files stay local (CLAUDE.md is the exception and is committed)
 AGENTS.md
-CLAUDE.md
+CLAUDE.local.md
+.claude/
+.mcp.json
