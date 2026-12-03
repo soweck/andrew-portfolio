@@ -30,7 +30,7 @@ The server is `astro-docs`, defined in the local, git-ignored `.mcp.json`.
 ## Decisions (change docs/decisions.md first; don't re-litigate)
 
 - Static output, no adapter, no server islands.
-- No client JavaScript by default and no framework islands. Only the theme toggle and the head theme script. New JS needs all three: HTML/CSS can't do it, the page works without it, the design names it.
+- No client JavaScript by default and no framework islands. Only the theme toggle, the head theme script and the backdrop tooltip's Escape handler. New JS needs all three: HTML/CSS can't do it, the page works without it, the design names it.
 - Prose in `src/content/projects/*.md`, records in `src/data/*.yaml` via `file()`. Markdown, not MDX.
 - Hand-written CSS only; raw values only in `src/styles/tokens.css`; styles scoped per component.
 - Deploy to Cloudflare static assets, GitHub Pages as fallback.

@@ -76,6 +76,10 @@
 	--focus-offset-control: 4px;
 
 	--motion-feedback: 150ms ease-out;
+
+	--opacity-decor: 0.6;
+	/* One unit of the Figma backdrop art board, so logo positions can use Figma coordinates. */
+	--art-unit: 0.0625rem;
 }
 
 /*
@@ -114,6 +118,7 @@
 	--size-fact-label: 8rem;
 	--size-backdrop-width: 24.375rem;
 	--size-backdrop-height: 22.5rem;
+	--logo-scale: 0.75;
 }
 
 @media (min-width: 64rem) {
@@ -143,6 +148,7 @@
 		--size-header: 4.375rem;
 		--size-backdrop-width: 47.5rem;
 		--size-backdrop-height: 34.625rem;
+		--logo-scale: 1;
 	}
 }
 
@@ -164,4 +170,16 @@
 	--text-nav: 500 1rem / 1.25rem var(--font-body);
 	--text-nav-strong: 600 1rem / 1.25rem var(--font-body);
 	--text-button: 600 1rem / 1.25rem var(--font-body);
+}
+
+/* 6. Logo brand colours, shown on hover in the backdrop. Other companies' marks: same in every theme. */
+:root {
+	--brand-html: #e34f26;
+	--brand-css: #1572b6;
+	--brand-javascript: #f7df1e;
+	--brand-javascript-letters: #000000;
+	--brand-typescript: #3178c6;
+	--brand-react: #61dafb;
+	--brand-java: #e76f00;
+	--brand-swift: #f05138;
 }

@@ -42,6 +42,15 @@ a {
 	outline-offset: var(--focus-offset);
 }
 
+/* The block lets the pointer through to what is behind it; only its text and links catch it. */
+.pass-through {
+	pointer-events: none;
+}
+
+.pass-through :is(span, a) {
+	pointer-events: auto;
+}
+
 .skip-link {
 	position: absolute;
 	top: var(--space-8);

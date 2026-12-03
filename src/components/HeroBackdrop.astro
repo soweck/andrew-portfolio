@@ -1,26 +1,291 @@
 ---
 // Language logos behind the first screen (accepted exception in docs/decisions.md).
-// The SVGs are masks, so their colour comes from the theme. The parent must be positioned.
+// Each SVG is a mask, so its colour comes from the theme at rest and from the brand on hover.
+// The parent must be positioned and must come before this in the DOM.
+const logos = [
+	{ id: 'html', name: 'HTML' },
+	{ id: 'typescript', name: 'TypeScript' },
+	{ id: 'swift', name: 'Swift' },
+	{ id: 'javascript', name: 'JavaScript' },
+	{ id: 'java', name: 'Java' },
+	{ id: 'css', name: 'CSS' },
+	{ id: 'react', name: 'React' },
+];
 ---
 
-<div class="backdrop" aria-hidden="true"></div>
+<ul class="backdrop" aria-label="Languages and libraries">
+	{logos.map((logo) => (
+		<li>
+			<button type="button" class:list={['logo', logo.id]}>
+				<span class="art" aria-hidden="true" />
+				<span class="tip">{logo.name}</span>
+			</button>
+		</li>
+	))}
+	{
+		// The wide art board shows each logo twice. The copy is for the mouse only.
+		logos.map((logo) => (
+			<li class="copy" aria-hidden="true">
+				<span class:list={['logo', logo.id]}>
+					<span class="art" />
+					<span class="tip">{logo.name}</span>
+				</span>
+			</li>
+		))
+	}
+</ul>
+
+<script>
+	// Escape closes a tooltip without moving the pointer or focus (WCAG 1.4.13).
+	const logos = document.querySelectorAll('.backdrop .logo');
+
+	document.addEventListener('keydown', (event) => {
+		if (event.key !== 'Escape') return;
+		for (const logo of logos) {
+			if (logo.matches(':hover, :focus-visible')) logo.classList.add('dismissed');
+		}
+	});
+
+	// The next hover or focus shows it again.
+	for (const logo of logos) {
+		const restore = () => logo.classList.remove('dismissed');
+		logo.addEventListener('pointerleave', restore);
+		logo.addEventListener('blur', restore);
+	}
+</script>
 
 <style>
 	.backdrop {
 		position: absolute;
 		top: 0;
 		right: 0;
-		z-index: -1;
 		width: var(--size-backdrop-width);
 		height: var(--size-backdrop-height);
-		background-color: var(--color-decor);
-		mask: url('../assets/backdrop/languages-mobile.svg') no-repeat 0 0 / 100% 100%;
 		pointer-events: none;
 	}
 
+	/* --x, --y, --width and --height are Figma art board units, set per logo below. */
+	.logo {
+		position: absolute;
+		top: calc(var(--y) * var(--art-unit));
+		left: calc(var(--x) * var(--art-unit));
+		width: calc(var(--width, 40) * var(--logo-scale) * var(--art-unit));
+		height: calc(var(--height, 40) * var(--logo-scale) * var(--art-unit));
+		padding: 0;
+		border: 0;
+		background: transparent;
+		pointer-events: auto;
+	}
+
+	.art {
+		position: absolute;
+		inset: 0;
+		background-color: var(--color-decor);
+		mask: no-repeat center / contain;
+		opacity: var(--opacity-decor);
+	}
+
+	.logo:is(:hover, :focus-visible) .art {
+		background-color: var(--brand);
+		opacity: 1;
+	}
+
+	/* Layer 2: above the page text. It touches the logo, so the pointer can move onto it. */
+	.tip {
+		position: absolute;
+		top: 100%;
+		left: 50%;
+		z-index: 2;
+		padding: var(--space-4) var(--space-8);
+		border-radius: var(--radius-control);
+		background: var(--color-bg-inverse);
+		color: var(--color-text-on-inverse);
+		font: var(--text-label);
+		white-space: nowrap;
+		opacity: 0;
+		pointer-events: none;
+		transform: translateX(var(--tip-shift, -50%));
+	}
+
+	.logo:is(:hover, :focus-visible):not(.dismissed) .tip {
+		opacity: 1;
+		pointer-events: auto;
+	}
+
+	.copy {
+		display: none;
+	}
+
+	/* Logo files, brand colours and small-screen positions. */
+	.html {
+		--brand: var(--brand-html);
+		--x: 352;
+		--y: 30;
+		--width: 35;
+		--tip-shift: -100%; /* near the right edge: end the tooltip at the logo's centre */
+	}
+
+	.html .art {
+		mask-image: url('../assets/logos/html5.svg');
+	}
+
+	.typescript {
+		--brand: var(--brand-typescript);
+		--x: 352;
+		--y: 96;
+		--tip-shift: -100%;
+	}
+
+	.typescript .art {
+		mask-image: url('../assets/logos/typescript.svg');
+	}
+
+	.swift {
+		--brand: var(--brand-swift);
+		--x: 250;
+		--y: 150;
+	}
+
+	.swift .art {
+		mask-image: url('../assets/logos/swift.svg');
+	}
+
+	.javascript {
+		--brand: var(--brand-javascript);
+		--x: 352;
+		--y: 300;
+		--tip-shift: -100%;
+	}
+
+	.javascript .art {
+		mask-image: url('../assets/logos/javascript.svg');
+	}
+
+	/* The letters are cut out of the square, so a dark square behind them shows them in black. */
+	.javascript:is(:hover, :focus-visible) {
+		padding: var(--space-2);
+		background: var(--brand-javascript-letters) content-box;
+	}
+
+	.java {
+		--brand: var(--brand-java);
+		--x: 112;
+		--y: 316;
+		--width: 32.23;
+	}
+
+	.java .art {
+		mask-image: url('../assets/logos/openjdk.svg');
+	}
+
+	.css {
+		--brand: var(--brand-css);
+		--x: 330;
+		--y: 210;
+		--tip-shift: -100%;
+	}
+
+	.css .art {
+		mask-image: url('../assets/logos/css.svg');
+	}
+
+	.react {
+		--brand: var(--brand-react);
+		--x: 200;
+		--y: 300;
+		--height: 35.63;
+	}
+
+	.react .art {
+		mask-image: url('../assets/logos/react.svg');
+	}
+
+	/* Wide positions: the first of each pair, then its copy. */
 	@media (min-width: 64rem) {
-		.backdrop {
-			mask-image: url('../assets/backdrop/languages-desktop.svg');
+		.copy {
+			display: list-item;
+		}
+
+		.logo {
+			--tip-shift: -50%;
+		}
+
+		.html {
+			--x: 300;
+			--y: 40;
+		}
+
+		.copy .html {
+			--y: 330;
+		}
+
+		.typescript {
+			--x: 460;
+			--y: 60;
+		}
+
+		.copy .typescript {
+			--x: 470;
+			--y: 310;
+		}
+
+		.swift {
+			--x: 620;
+			--y: 30;
+		}
+
+		.copy .swift {
+			--x: 640;
+			--y: 350;
+		}
+
+		.javascript {
+			--x: 220;
+			--y: 190;
+		}
+
+		.copy .javascript {
+			--y: 470;
+		}
+
+		.java {
+			--x: 380;
+			--y: 170;
+		}
+
+		.copy .java {
+			--x: 400;
+			--y: 460;
+		}
+
+		.css {
+			--x: 540;
+			--y: 200;
+		}
+
+		.copy .css {
+			--x: 580;
+			--y: 480;
+		}
+
+		.react {
+			--x: 700;
+			--y: 160;
+		}
+
+		.copy .react {
+			--x: 730;
+			--y: 450;
+			--tip-shift: -100%;
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.art,
+		.tip {
+			transition:
+				opacity var(--motion-feedback),
+				background-color var(--motion-feedback);
 		}
 	}
 </style>

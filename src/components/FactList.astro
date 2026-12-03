@@ -9,8 +9,12 @@ const { facts } = Astro.props;
 <dl class="facts">
 	{facts.map((fact) => (
 		<div class="fact">
-			<dt>{fact.label}</dt>
-			<dd>{fact.value}</dd>
+			<dt>
+				<span>{fact.label}</span>
+			</dt>
+			<dd>
+				<span>{fact.value}</span>
+			</dd>
 		</div>
 	))}
 </dl>

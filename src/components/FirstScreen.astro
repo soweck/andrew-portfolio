@@ -15,32 +15,47 @@ const actions = links.flatMap(({ href, ...link }) => (href ? [{ ...link, href }]
 ---
 
 <section class="first-screen">
-	<HeroBackdrop />
-	<div class="intro">
-		<h1>{name}</h1>
-		<p class="positioning">{positioning}</p>
+	<div class="content pass-through">
+		<div class="intro">
+			<h1>
+				<span>{name}</span>
+			</h1>
+			<p class="positioning">
+				<span>{positioning}</span>
+			</p>
+		</div>
+		<p class="status">
+			<span>{status}</span>
+		</p>
+		<FactList facts={facts} />
+		<ul class="actions">
+			{actions.map((action) => (
+				<li>
+					<ButtonLink {...action} />
+				</li>
+			))}
+		</ul>
 	</div>
-	<p class="status">{status}</p>
-	<FactList facts={facts} />
-	<ul class="actions">
-		{actions.map((action) => (
-			<li>
-				<ButtonLink {...action} />
-			</li>
-		))}
-	</ul>
+	<!-- After the content, so the contact links come first in tab order. -->
+	<HeroBackdrop />
 </section>
 
 <style>
 	.first-screen {
 		position: relative;
+		padding: var(--space-28) var(--layout-page-margin) var(--space-32);
+		overflow: clip;
+		/* Keeps the z-index layers inside this section. */
+		isolation: isolate;
+	}
+
+	/* Layer 1: above the backdrop logos, below their tooltips. */
+	.content {
+		position: relative;
+		z-index: 1;
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-20);
-		padding: var(--space-28) var(--layout-page-margin) var(--space-32);
-		overflow: clip;
-		/* Keeps the backdrop's negative z-index inside this section. */
-		isolation: isolate;
 	}
 
 	.intro {
@@ -78,9 +93,12 @@ const actions = links.flatMap(({ href, ...link }) => (href ? [{ ...link, href }]
 
 	@media (min-width: 64rem) {
 		.first-screen {
-			gap: var(--space-24);
 			padding-top: var(--space-72);
 			padding-bottom: var(--space-56);
+		}
+
+		.content {
+			gap: var(--space-24);
 		}
 
 		.intro {

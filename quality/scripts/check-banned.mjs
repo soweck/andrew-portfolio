@@ -27,6 +27,7 @@ const TOKENS = 'src/styles/tokens.css';
 const SCRIPT_ALLOWED = new Set([
 	'src/components/ThemeToggle.astro',
 	'src/components/ThemeScript.astro',
+	'src/components/HeroBackdrop.astro',
 ]);
 
 const walk = (dir) =>
