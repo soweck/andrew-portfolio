@@ -17,13 +17,18 @@
     "check:format": "prettier --check . \"!public/**\" \"!package-lock.json\"",
     "check:banned": "node quality/scripts/check-banned.mjs",
     "check:html": "html-validate --config quality/htmlvalidate.json \"dist/**/*.html\"",
-    "check:links": "linkinator \"**/*.html\" --server-root dist --recurse --check-fragments --skip \"^https?://(?!localhost|127\\.0\\.0\\.1)\""
+    "check:links": "linkinator \"**/*.html\" --server-root dist --recurse --check-fragments --skip \"^https?://(?!localhost|127\\.0\\.0\\.1)\"",
+    "test:e2e": "playwright test --config quality/playwright.config.ts",
+    "verify": "npm run check && npm run build && npm run check:html && npm run check:links && npm run test:e2e"
   },
   "dependencies": {
     "astro": "^7.4.13"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
     "eslint": "^10.16.0",
     "eslint-plugin-astro": "^3.2.3",
     "eslint-plugin-jsx-a11y-x": "^0.2.1",
