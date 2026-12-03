@@ -30,7 +30,7 @@ The server is `astro-docs`, defined in the local, git-ignored `.mcp.json`.
 ## Decisions (change docs/decisions.md first; don't re-litigate)
 
 - Static output, no adapter, no server islands.
-- No client JavaScript by default and no framework islands. Only the theme toggle and the head theme script. New JS needs all three: HTML/CSS can't do it, the page works without it, the design names it.
+- No client JavaScript by default and no framework islands. Only the theme toggle, the head theme script and the backdrop tooltip's Escape handler. New JS needs all three: HTML/CSS can't do it, the page works without it, the design names it.
 - Prose in `src/content/projects/*.md`, records in `src/data/*.yaml` via `file()`. Markdown, not MDX.
 - Hand-written CSS only; raw values only in `src/styles/tokens.css`; styles scoped per component.
 - Deploy to Cloudflare static assets, GitHub Pages as fallback.
@@ -60,7 +60,8 @@ Enforced by `quality/scripts/check-banned.mjs` where possible.
 ## Gotchas
 
 - Scoped Astro styles don't reach rendered Markdown: wrap the body in `.prose` and style it with `:global()`.
-- Open decision: the marker colour differs by theme in Figma (green in light, yellow in dark). Ask Andrew before writing `tokens.css`.
+- Palette is Figma "Sage + Fern", light and dark (docs/decisions.md). Change both theme blocks and the no-JavaScript dark block together.
+- Every Figma-to-code job: build to the full window width, not Figma's fixed frame width; don't centre content at 1280.
 - A broken `reference()` does not fail the build. Resolve with `getEntries()` and throw on a missing result.
 - Astro runs `preview` in the background for AI agents; Playwright sets `ASTRO_PREVIEW_BACKGROUND=0`.
 - Don't copy Astro documentation into this file; query the docs MCP when needed.

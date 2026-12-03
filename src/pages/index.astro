@@ -1,16 +1,23 @@
 ---
+import FirstScreen from '../components/FirstScreen.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSite } from '../lib/site';
+
+const site = await getSite();
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout>
+	<FirstScreen
+		name={site.name}
+		positioning={site.positioning}
+		status={site.status}
+		facts={site.facts}
+		links={site.links}
+	/>
+	<!-- Empty targets so the header links resolve until each section is built. -->
+	{site.sections
+		.filter((section) => section.placeholder)
+		.map(({ id }) => (
+			<div id={id} />
+		))}
+</BaseLayout>

@@ -1,0 +1,124 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ButtonLink from './ButtonLink.astro';
+import FactList from './FactList.astro';
+import HeroBackdrop from './HeroBackdrop.astro';
+
+type Props = Pick<
+	CollectionEntry<'site'>['data'],
+	'name' | 'positioning' | 'status' | 'facts' | 'links'
+>;
+
+const { name, positioning, status, facts, links } = Astro.props;
+// A link without an href does not exist yet, so it is not shown.
+const actions = links.flatMap(({ href, ...link }) => (href ? [{ ...link, href }] : []));
+---
+
+<section class="first-screen">
+	<div class="content pass-through">
+		<div class="intro">
+			<h1>
+				<span>{name}</span>
+			</h1>
+			<p class="positioning">
+				<span>{positioning}</span>
+			</p>
+		</div>
+		<p class="status">
+			<span>{status}</span>
+		</p>
+		<FactList facts={facts} />
+		<ul class="actions">
+			{actions.map((action) => (
+				<li>
+					<ButtonLink {...action} />
+				</li>
+			))}
+		</ul>
+	</div>
+	<!-- After the content, so the contact links come first in tab order. -->
+	<HeroBackdrop />
+</section>
+
+<style>
+	.first-screen {
+		position: relative;
+		padding: var(--space-28) var(--layout-page-margin) var(--space-32);
+		overflow: clip;
+		/* Keeps the z-index layers inside this section. */
+		isolation: isolate;
+	}
+
+	/* Layer 1: above the backdrop logos, below their tooltips. */
+	.content {
+		position: relative;
+		z-index: 1;
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-20);
+	}
+
+	.intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-8);
+	}
+
+	h1 {
+		font: var(--text-title);
+		letter-spacing: var(--tracking-heading);
+	}
+
+	.positioning {
+		max-width: var(--measure-lead);
+		font: var(--text-lead);
+	}
+
+	.status {
+		font: var(--text-body-strong);
+	}
+
+	/* Small screens: two equal columns. */
+	.actions {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-8);
+		max-width: var(--measure-text);
+		padding-top: var(--space-4);
+	}
+
+	.actions li {
+		display: grid;
+	}
+
+	@media (min-width: 64rem) {
+		.first-screen {
+			padding-top: var(--space-72);
+			padding-bottom: var(--space-56);
+		}
+
+		.content {
+			gap: var(--space-24);
+		}
+
+		.intro {
+			gap: var(--space-16);
+		}
+
+		h1 {
+			font: var(--text-display);
+		}
+
+		.status {
+			font: var(--text-heading-ui);
+		}
+
+		.actions {
+			display: flex;
+			flex-wrap: wrap;
+			gap: var(--space-12);
+			max-width: none;
+			padding-top: var(--space-8);
+		}
+	}
+</style>

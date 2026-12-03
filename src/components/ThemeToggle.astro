@@ -1,0 +1,60 @@
+---
+// Hidden until the script runs: without JavaScript the button could do nothing.
+---
+
+<button type="button" class="theme-toggle" hidden>
+	Theme
+</button>
+
+<script>
+	import { themes, themeStorageKey } from '../config/themes';
+
+	const root = document.documentElement;
+	const button = document.querySelector<HTMLButtonElement>('.theme-toggle');
+
+	if (button) {
+		const current = () => themes.find((t) => t.id === root.dataset.theme) ?? themes[0];
+
+		const show = () => {
+			button.textContent = `Theme: ${current().label}`;
+		};
+
+		button.addEventListener('click', () => {
+			const next = themes[(themes.indexOf(current()) + 1) % themes.length];
+			root.dataset.theme = next.id;
+			try {
+				localStorage.setItem(themeStorageKey, next.id);
+			} catch {
+				// Storage is blocked: the theme still changes for this visit.
+			}
+			show();
+		});
+
+		show();
+		button.hidden = false;
+	}
+</script>
+
+<style>
+	.theme-toggle {
+		min-height: var(--size-toggle);
+		padding: calc(var(--space-12) / 2) var(--space-12);
+		border: var(--stroke-hairline) solid var(--color-border-control);
+		border-radius: var(--radius-control);
+		background: transparent;
+		color: var(--color-text-primary);
+		font: var(--text-label);
+		white-space: nowrap;
+		cursor: pointer;
+	}
+
+	.theme-toggle:hover {
+		background: var(--color-bg-hover);
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.theme-toggle {
+			transition: background-color var(--motion-feedback);
+		}
+	}
+</style>

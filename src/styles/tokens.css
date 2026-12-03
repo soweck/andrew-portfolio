@@ -1,0 +1,238 @@
+/*
+ * The only file with raw colours, fonts and sizes (docs/decisions.md).
+ * Groups follow the Figma variable collections, so a change in Figma maps to one line here.
+ */
+
+/* 1. Palette: Figma "Sage + Fern". Only theme blocks read these. */
+:root {
+	--palette-neutral-white: #ffffff;
+	--palette-neutral-line: #c9d3c6;
+	--palette-neutral-border: #588157;
+	--palette-neutral-slate: #3a5a40;
+	--palette-neutral-ink: #0f2419;
+	--palette-neutral-band: #eef3eb;
+	--palette-neutral-decor: #dde6d9;
+	--palette-neutral-night: #111c16;
+	--palette-neutral-night-raised: #18251e;
+	--palette-neutral-night-line: #33463a;
+	--palette-neutral-night-border: #74a37e;
+	--palette-neutral-mist: #a3b18a;
+	--palette-neutral-snow: #e9f2ea;
+	--palette-neutral-decor-night: #22302a;
+	--palette-accent-marker: #b5e48c;
+	--palette-accent-wash: #e9f5db;
+	--palette-accent-wash-night: #25391c;
+	--palette-accent-on-marker: #0f2419;
+}
+
+/*
+ * 2. Theme: the colour roles components use. To add a theme:
+ *   1. Copy a block under a new [data-theme='name'] selector, below the light one, and change values.
+ *   2. Add the same name to src/config/themes.ts.
+ * The dark roles appear twice: for the toggle, and for visitors without JavaScript.
+ * Keep the two blocks identical.
+ */
+:root,
+[data-theme='light'] {
+	color-scheme: light;
+
+	--color-bg-page: #fcfcfc;
+	--color-bg-surface: var(--palette-neutral-white);
+	--color-bg-band: var(--palette-neutral-band);
+	--color-bg-hover: var(--palette-neutral-line);
+	--color-bg-inverse: var(--palette-neutral-ink);
+	--color-bg-inverse-hover: var(--palette-neutral-slate);
+	--color-bg-mine: var(--palette-accent-marker);
+	--color-bg-mine-wash: var(--palette-accent-wash);
+	--color-text-primary: var(--palette-neutral-ink);
+	--color-text-muted: var(--palette-neutral-slate);
+	--color-text-on-inverse: var(--palette-neutral-white);
+	--color-text-on-mine: var(--palette-accent-on-marker);
+	--color-border-hairline: var(--palette-neutral-line);
+	--color-border-control: var(--palette-neutral-border);
+	--color-border-strong: var(--palette-neutral-ink);
+	--color-border-focus: var(--palette-neutral-ink);
+	--color-decor: var(--palette-neutral-decor);
+}
+
+[data-theme='dark'] {
+	color-scheme: dark;
+
+	--color-bg-page: var(--palette-neutral-night);
+	--color-bg-surface: var(--palette-neutral-night-raised);
+	--color-bg-band: var(--palette-neutral-night-raised);
+	--color-bg-hover: var(--palette-neutral-night-line);
+	--color-bg-inverse: var(--palette-neutral-snow);
+	--color-bg-inverse-hover: var(--palette-neutral-mist);
+	--color-bg-mine: var(--palette-accent-marker);
+	--color-bg-mine-wash: var(--palette-accent-wash-night);
+	--color-text-primary: var(--palette-neutral-snow);
+	--color-text-muted: var(--palette-neutral-mist);
+	--color-text-on-inverse: var(--palette-neutral-night);
+	--color-text-on-mine: var(--palette-accent-on-marker);
+	--color-border-hairline: var(--palette-neutral-night-line);
+	--color-border-control: var(--palette-neutral-night-border);
+	--color-border-strong: var(--palette-neutral-snow);
+	--color-border-focus: var(--palette-accent-marker);
+	--color-decor: var(--palette-neutral-decor-night);
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme]) {
+		color-scheme: dark;
+
+		--color-bg-page: var(--palette-neutral-night);
+		--color-bg-surface: var(--palette-neutral-night-raised);
+		--color-bg-band: var(--palette-neutral-night-raised);
+		--color-bg-hover: var(--palette-neutral-night-line);
+		--color-bg-inverse: var(--palette-neutral-snow);
+		--color-bg-inverse-hover: var(--palette-neutral-mist);
+		--color-bg-mine: var(--palette-accent-marker);
+		--color-bg-mine-wash: var(--palette-accent-wash-night);
+		--color-text-primary: var(--palette-neutral-snow);
+		--color-text-muted: var(--palette-neutral-mist);
+		--color-text-on-inverse: var(--palette-neutral-night);
+		--color-text-on-mine: var(--palette-accent-on-marker);
+		--color-border-hairline: var(--palette-neutral-night-line);
+		--color-border-control: var(--palette-neutral-night-border);
+		--color-border-strong: var(--palette-neutral-snow);
+		--color-border-focus: var(--palette-accent-marker);
+		--color-decor: var(--palette-neutral-decor-night);
+	}
+}
+
+/* 3. Spacing, shape and motion */
+:root {
+	--space-2: 0.125rem;
+	--space-4: 0.25rem;
+	--space-8: 0.5rem;
+	--space-12: 0.75rem;
+	--space-16: 1rem;
+	--space-20: 1.25rem;
+	--space-24: 1.5rem;
+	--space-28: 1.75rem;
+	--space-32: 2rem;
+	--space-40: 2.5rem;
+	--space-48: 3rem;
+	--space-56: 3.5rem;
+	--space-64: 4rem;
+	--space-72: 4.5rem;
+	--space-96: 6rem;
+
+	--radius-marker: 2px;
+	--radius-control: 4px;
+	--radius-frame: 8px;
+
+	--stroke-hairline: 1px;
+	--stroke-strong: 1.5px;
+	--stroke-focus: 2px;
+	--focus-offset: 0px;
+	--focus-offset-control: 4px;
+
+	--motion-feedback: 150ms ease-out;
+
+	--opacity-decor: 0.6;
+	/* One unit of the Figma backdrop art board, so logo positions can use Figma coordinates. */
+	--art-unit: 0.0625rem;
+}
+
+/*
+ * 4. Breakpoint: mobile values first, desktop from 64rem.
+ * Media queries cannot read variables, so components repeat 64rem.
+ */
+:root {
+	--type-display-size: 2.25rem;
+	--type-display-line: 2.5rem;
+	--type-title-size: 1.875rem;
+	--type-title-line: 2.25rem;
+	--type-h2-size: 1.6875rem;
+	--type-h2-line: 2.0625rem;
+	--type-h3-size: 1.375rem;
+	--type-h3-line: 1.75rem;
+	--type-lead-size: 1.0625rem;
+	--type-lead-line: 1.5625rem;
+	--type-body-size: 1rem;
+	--type-body-line: 1.625rem;
+	--type-wordmark-size: 1.125rem;
+
+	--layout-page-margin: 1.25rem;
+	--layout-section-y: 2.25rem;
+	--layout-column-gap: 1.25rem;
+	--layout-block-gap: 1.25rem;
+
+	--measure-text: 40rem;
+	--measure-lead: 40rem;
+	--measure-facts: 40rem;
+
+	--size-header: 3.8125rem;
+	--size-control: 2.75rem;
+	--size-toggle: 2.25rem;
+	--size-icon: 1.25rem;
+	--size-fact-label: 8rem;
+	--size-backdrop-width: 24.375rem;
+	--size-backdrop-height: 22.5rem;
+	--logo-scale: 0.75;
+}
+
+@media (min-width: 64rem) {
+	:root {
+		--type-display-size: 4rem;
+		--type-display-line: 4.25rem;
+		--type-title-size: 3rem;
+		--type-title-line: 3.375rem;
+		--type-h2-size: 2.0625rem;
+		--type-h2-line: 2.5rem;
+		--type-h3-size: 1.625rem;
+		--type-h3-line: 2rem;
+		--type-lead-size: 1.4375rem;
+		--type-lead-line: 2.125rem;
+		--type-body-size: 1.0625rem;
+		--type-body-line: 1.6875rem;
+		--type-wordmark-size: 1.3125rem;
+
+		--layout-page-margin: 6rem;
+		--layout-section-y: 4rem;
+		--layout-column-gap: 2.5rem;
+		--layout-block-gap: 2rem;
+
+		--measure-lead: 51.25rem;
+		--measure-facts: 53.75rem;
+
+		--size-header: 4.375rem;
+		--size-backdrop-width: 47.5rem;
+		--size-backdrop-height: 34.625rem;
+		--logo-scale: 1;
+	}
+}
+
+/* 5. Type: families come from the Fonts API (astro.config.mjs); styles mirror the Figma text styles. */
+:root {
+	--font-display: var(--font-zilla-slab);
+	--font-body: var(--font-atkinson);
+	--tracking-heading: -0.005em;
+
+	--text-display: 600 var(--type-display-size) / var(--type-display-line) var(--font-display);
+	--text-title: 600 var(--type-title-size) / var(--type-title-line) var(--font-display);
+	--text-wordmark: 600 var(--type-wordmark-size) / 1.625rem var(--font-display);
+	--text-lead: 400 var(--type-lead-size) / var(--type-lead-line) var(--font-body);
+	--text-body: 400 var(--type-body-size) / var(--type-body-line) var(--font-body);
+	--text-body-strong: 600 var(--type-body-size) / var(--type-body-line) var(--font-body);
+	--text-small: 400 0.9375rem / 1.4375rem var(--font-body);
+	--text-label: 500 0.9375rem / 1.4375rem var(--font-body);
+	--text-heading-ui: 700 1.125rem / 1.625rem var(--font-body);
+	--text-nav: 500 1rem / 1.25rem var(--font-body);
+	--text-nav-strong: 600 1rem / 1.25rem var(--font-body);
+	--text-button: 600 1rem / 1.25rem var(--font-body);
+}
+
+/* 6. Logo brand colours, shown on hover in the backdrop. Other companies' marks: same in every theme. */
+:root {
+	--brand-html: #e34f26;
+	--brand-css: #1572b6;
+	--brand-javascript: #f7df1e;
+	--brand-javascript-letters: #000000;
+	--brand-typescript: #3178c6;
+	--brand-react: #61dafb;
+	--brand-java: #e76f00;
+	--brand-swift: #f05138;
+}

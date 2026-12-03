@@ -1,0 +1,17 @@
+---
+// Runs in <head> before first paint, so a saved theme never flashes the default.
+import { hasThemeChoice, themes, themeStorageKey } from '../config/themes';
+---
+
+{hasThemeChoice && <script is:inline define:vars={{ themes, themeStorageKey }}>
+	let saved;
+	try {
+		saved = localStorage.getItem(themeStorageKey);
+	} catch {
+		// Storage is blocked: fall back to the system setting.
+	}
+	const scheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+	const theme =
+		themes.find((t) => t.id === saved) ?? themes.find((t) => t.scheme === scheme) ?? themes[0];
+	document.documentElement.dataset.theme = theme.id;
+</script>}
