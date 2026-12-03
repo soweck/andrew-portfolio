@@ -1,0 +1,78 @@
+---
+import type { IconName } from '../config/icons';
+import Icon from './Icon.astro';
+
+interface Props {
+	href: string;
+	label: string;
+	/** Extra text shown after the label on wide screens, such as an email address. */
+	detail?: string;
+	icon?: IconName;
+	/** Filled style. Use for one action per screen. */
+	primary?: boolean;
+}
+
+const { href, label, detail, icon, primary = false } = Astro.props;
+---
+
+<a class:list={['button', { primary }]} href={href}>
+	{icon && <Icon name={icon} />}
+	<span>
+		{label}
+		{detail && <span class="detail">: {detail}</span>}
+	</span>
+</a>
+
+<style>
+	/* Padding subtracts the border so the box matches Figma, where strokes take no space. */
+	.button {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: var(--space-8);
+		min-height: var(--size-control);
+		padding: calc(var(--space-12) - var(--stroke-strong))
+			calc(var(--space-20) - var(--stroke-strong));
+		border: var(--stroke-strong) solid var(--color-border-strong);
+		border-radius: var(--radius-control);
+		font: var(--text-button);
+		text-decoration: none;
+	}
+
+	.button:hover {
+		background: var(--color-bg-hover);
+	}
+
+	.button:focus-visible {
+		outline-offset: var(--focus-offset-control);
+	}
+
+	.primary {
+		border-color: var(--color-bg-inverse);
+		background: var(--color-bg-inverse);
+		color: var(--color-text-on-inverse);
+	}
+
+	.primary:hover {
+		border-color: var(--color-bg-inverse-hover);
+		background: var(--color-bg-inverse-hover);
+	}
+
+	.detail {
+		display: none;
+	}
+
+	@media (min-width: 64rem) {
+		.detail {
+			display: inline;
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.button {
+			transition:
+				background-color var(--motion-feedback),
+				border-color var(--motion-feedback);
+		}
+	}
+</style>

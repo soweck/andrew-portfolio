@@ -1,0 +1,26 @@
+---
+// Language logos behind the first screen (accepted exception in docs/decisions.md).
+// The SVGs are masks, so their colour comes from the theme. The parent must be positioned.
+---
+
+<div class="backdrop" aria-hidden="true"></div>
+
+<style>
+	.backdrop {
+		position: absolute;
+		top: 0;
+		right: max(0px, (100% - var(--layout-frame-max)) / 2);
+		z-index: -1;
+		width: var(--size-backdrop-width);
+		height: var(--size-backdrop-height);
+		background-color: var(--color-decor);
+		mask: url('../assets/backdrop/languages-mobile.svg') no-repeat 0 0 / 100% 100%;
+		pointer-events: none;
+	}
+
+	@media (min-width: 64rem) {
+		.backdrop {
+			mask-image: url('../assets/backdrop/languages-desktop.svg');
+		}
+	}
+</style>

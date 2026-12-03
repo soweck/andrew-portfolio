@@ -1,0 +1,41 @@
+# Site-wide facts and the home first screen. Schema: src/content.config.ts.
+home:
+  name: Andrew Matthew Swasti
+  title: Andrew Matthew Swasti, full-stack developer
+  positioning: >-
+    Full-stack developer. I build React and TypeScript front ends and Java Spring Boot APIs, and I'm
+    learning Swift for iOS.
+  status: Seeking a software engineering internship, Summer 2027
+
+  # Header links, in order. Remove "placeholder" once a real section with the same id is built.
+  sections:
+    - { id: projects, label: Projects, placeholder: true }
+    - { id: experience, label: Experience, placeholder: true }
+    - { id: about, label: About, placeholder: true }
+    - { id: skills, label: Skills, placeholder: true }
+
+  facts:
+    - label: Location
+      value: Melbourne, Australia
+    - label: Work rights
+      value: >-
+        Available for full-time summer internships; planning to apply for the subclass 485 Temporary
+        Graduate visa after graduating in Dec 2027
+    - label: Education
+      value: Bachelor of Computer Science, RMIT University, graduating Dec 2027
+
+  # First-screen actions, in order. A link without an href is not shown.
+  links:
+    # [[TODO: Andrew to add]] public/resume.pdf, then add: href: /resume.pdf
+    - label: Resume (PDF)
+      primary: true
+    - label: GitHub
+      icon: github
+      href: https://github.com/soweck
+    - label: LinkedIn
+      icon: linkedin
+      href: https://www.linkedin.com/in/andrew-swasti
+    - label: Email
+      icon: email
+      detail: swasti.andrewm@gmail.com
+      href: mailto:swasti.andrewm@gmail.com

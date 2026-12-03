@@ -1,0 +1,125 @@
+---
+import { hasThemeChoice } from '../config/themes';
+import ThemeToggle from './ThemeToggle.astro';
+
+interface Props {
+	name: string;
+	links: { href: string; label: string }[];
+}
+
+const { name, links } = Astro.props;
+---
+
+<header class="site-header">
+	<a class="wordmark" href="/">
+		{name}
+	</a>
+	<nav class="nav" aria-label="Main">
+		<ul class="nav-list">
+			{links.map((link) => (
+				<li>
+					<a class="nav-link" href={link.href}>
+						{link.label}
+					</a>
+				</li>
+			))}
+		</ul>
+	</nav>
+	{hasThemeChoice && (
+		<div class="toggle">
+			<ThemeToggle />
+		</div>
+	)}
+</header>
+
+<style>
+	/* Small screens: name and toggle on the first row, section links on the second. */
+	.site-header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		min-height: var(--size-header);
+	}
+
+	.wordmark {
+		display: flex;
+		flex: 1;
+		align-items: center;
+		min-height: var(--size-header);
+		padding-inline: var(--layout-page-margin);
+		font: var(--text-wordmark);
+		text-decoration: none;
+	}
+
+	.toggle {
+		margin-right: var(--layout-page-margin);
+	}
+
+	.nav {
+		order: 1;
+		width: 100%;
+		border-top: var(--stroke-hairline) solid var(--color-border-hairline);
+		border-bottom: var(--stroke-strong) solid var(--color-border-strong);
+	}
+
+	.nav-list {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		padding: var(--space-4) var(--space-12);
+	}
+
+	.nav-link {
+		display: block;
+		padding: var(--space-4) var(--space-8);
+		border-radius: var(--radius-marker);
+		font: var(--text-nav-strong);
+		text-decoration: none;
+	}
+
+	.nav-link:hover {
+		background: var(--color-bg-hover);
+	}
+
+	@media (min-width: 64rem) {
+		.site-header {
+			flex-wrap: nowrap;
+			gap: var(--space-16);
+			padding: var(--space-16) var(--layout-gutter);
+			border-bottom: var(--stroke-hairline) solid var(--color-border-hairline);
+		}
+
+		/* flex: none keeps the link to the name, not the empty space up to the nav. */
+		.wordmark {
+			flex: none;
+			min-height: 0;
+			margin-right: auto;
+			padding-inline: 0;
+		}
+
+		.toggle {
+			margin-right: 0;
+		}
+
+		.nav {
+			order: 0;
+			width: auto;
+			border: 0;
+		}
+
+		.nav-list {
+			gap: var(--space-16);
+			padding: 0;
+		}
+
+		.nav-link {
+			font: var(--text-nav);
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.nav-link {
+			transition: background-color var(--motion-feedback);
+		}
+	}
+</style>

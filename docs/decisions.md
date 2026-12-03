@@ -38,7 +38,7 @@ All three must hold: HTML or CSS cannot do it, the page works fully without it, 
 
 - Dark theme: the Figma dark screens use the "Granite + Highlighter" palette, not "Sage + Fern". Choose the dark palette before adding it.
 - `docs/design-brief.md` and `docs/hifi-design-note.md` are to be added.
-- LinkedIn URL and `public/resume.pdf` are still needed. GitHub (`github.com/soweck`) and the public email are confirmed.
+- `public/resume.pdf` is still needed. GitHub (`github.com/soweck`), LinkedIn (`www.linkedin.com/in/andrew-swasti`) and the public email are confirmed.
 - Only the home header and first screen are built. Projects, Experience, About, Skills, the footer and the Legible case study are not. Tests that need them are marked pending in `quality/tests/pages.spec.ts`. The Legible route is assumed to be `/projects/legible/`.
 - The sticky mobile "Section nav" from Figma is not built; on small screens the header links wrap to a second row.
 - Check Cloudflare plan limits and the Pages or Workers default at setup.

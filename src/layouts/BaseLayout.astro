@@ -1,0 +1,43 @@
+---
+import { Font } from 'astro:assets';
+import SiteHeader from '../components/SiteHeader.astro';
+import ThemeScript from '../components/ThemeScript.astro';
+import { getSite } from '../lib/site';
+import '../styles/tokens.css';
+import '../styles/global.css';
+
+interface Props {
+	/** Defaults suit the home page. Other pages pass their own. */
+	title?: string;
+	description?: string;
+}
+
+const site = await getSite();
+const { title = site.title, description = site.positioning } = Astro.props;
+const navLinks = site.sections.map(({ id, label }) => ({ href: `/#${id}`, label }));
+---
+
+<!doctype html>
+<html lang="en-AU">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta name="generator" content={Astro.generator} />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<ThemeScript />
+		<Font cssVariable="--font-zilla-slab" preload />
+		<Font cssVariable="--font-atkinson" preload />
+	</head>
+	<body>
+		<a class="skip-link" href="#main">
+			Skip to content
+		</a>
+		<SiteHeader name={site.name} links={navLinks} />
+		<main id="main">
+			<slot />
+		</main>
+	</body>
+</html>

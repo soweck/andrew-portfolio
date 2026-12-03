@@ -10,8 +10,7 @@ const pages: ({ name: string; path: string; firstScreen: boolean } & Pending)[] 
 		name: 'home',
 		path: '/',
 		firstScreen: true,
-		pendingSkipLink: 'no layout or skip link yet',
-		pendingFirstScreen: 'no home content, links or resume yet',
+		pendingFirstScreen: 'no resume yet',
 	},
 	{
 		name: 'Legible case study',

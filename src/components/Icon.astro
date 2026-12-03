@@ -1,0 +1,36 @@
+---
+// The SVG file is used as a mask, so the icon takes the current text colour in any theme.
+// Decorative only: always put it beside a visible text label.
+// To add one: put the SVG in src/assets/icons, add its name to src/config/icons.ts and a class below.
+import type { IconName } from '../config/icons';
+
+interface Props {
+	name: IconName;
+}
+
+const { name } = Astro.props;
+---
+
+<span class:list={['icon', name]} aria-hidden="true"></span>
+
+<style>
+	.icon {
+		flex: none;
+		width: var(--size-icon);
+		height: var(--size-icon);
+		background-color: currentColor;
+		mask: no-repeat center / contain;
+	}
+
+	.github {
+		mask-image: url('../assets/icons/github.svg');
+	}
+
+	.linkedin {
+		mask-image: url('../assets/icons/linkedin.svg');
+	}
+
+	.email {
+		mask-image: url('../assets/icons/email.svg');
+	}
+</style>
