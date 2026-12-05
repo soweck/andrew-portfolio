@@ -6,6 +6,13 @@
 	box-sizing: border-box;
 }
 
+/* In-page links, such as the header's, scroll to their section instead of jumping. */
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
+}
+
 body {
 	margin: 0;
 	background: var(--color-bg-page);
