@@ -34,7 +34,7 @@ test.describe('projects', () => {
 		viewport,
 	}) => {
 		const legible = project(page, 'Legible');
-		const image = await legible.getByText('Image placeholder').boundingBox();
+		const image = await legible.locator('.media').boundingBox();
 		const heading = await legible.getByRole('heading').boundingBox();
 		if (!image || !heading) throw new Error('image or heading is not rendered');
 		if (viewport && viewport.width >= 1024) {
