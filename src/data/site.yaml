@@ -19,10 +19,10 @@ home:
       value: Melbourne, Australia
     - label: Work rights
       value: >-
-        Available for full-time summer internships; planning to apply for the subclass 485 Temporary
+        Subclass 500. Available for full-time summer internships; planning to apply for the subclass 485 Temporary
         Graduate visa after graduating in Dec 2027
     - label: Education
-      value: Bachelor of Computer Science, RMIT University, graduating Dec 2027
+      value: Bachelor of Computer Science, Enterprise Systems Development major in RMIT University, graduating Dec 2027
 
   # First-screen actions, in order. A link without an href is not shown.
   links:
